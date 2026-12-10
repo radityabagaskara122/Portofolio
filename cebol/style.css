@@ -1,0 +1,1174 @@
+
+/* =========================================
+   1. IMPORT FONT & VARIABEL WARNA
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  --pink: #e96bb5;
+  --pink-dark: #cf4c9b;
+  --lavender: #eee5ff;
+  --ink: #292338;
+  --muted: #817b8d;
+  --cream: #fffafd;
+}
+
+
+/* =========================================
+   2. PENGATURAN DASAR (RESET)
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font-family: 'DM Sans', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+
+/* =========================================
+   3. NAVBAR & LOGO
+========================================= */
+
+.navbar {
+  height: 78px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 3px 20px #35213b0a;
+}
+
+.logo {
+  font: 800 27px 'Manrope', sans-serif;
+  letter-spacing: -1.5px;
+}
+
+.logo span,
+h1 span,
+h2 span {
+  color: var(--pink);
+}
+
+nav {
+  display: flex;
+  gap: 34px;
+  color: #625c6c;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--pink-dark);
+}
+
+.cart-button {
+  border: 1px solid #f0d7e8;
+  background: #fff7fc;
+  color: var(--pink-dark);
+  border-radius: 30px;
+  padding: 10px 17px;
+  font-weight: 700;
+}
+
+.cart-button span {
+  display: inline-grid;
+  place-items: center;
+  margin-left: 5px;
+  background: var(--pink);
+  color: white;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  font-size: 11px;
+}
+
+
+/* =========================================
+   4. HERO SECTION (HALAMAN UTAMA)
+========================================= */
+
+.hero {
+  padding: 55px 9% 65px;
+  min-height: 480px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+  background: linear-gradient(115deg, #fff9fc, #f4edff);
+  overflow: hidden;
+}
+
+.eyebrow {
+  color: var(--pink-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0 0 13px;
+}
+
+h1,
+h2 {
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: -1.5px;
+}
+
+h1 {
+  font-size: clamp(42px, 5vw, 65px);
+  line-height: 1.08;
+  margin: 0 0 18px;
+}
+
+.hero-desc {
+  max-width: 430px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  border: 0;
+  border-radius: 30px;
+  padding: 14px 22px;
+  color: white;
+  background: var(--pink);
+  font-weight: 700;
+  box-shadow: 0 8px 20px #e96bb544;
+  transition: .2s;
+}
+
+.primary-button:hover {
+  background: var(--pink-dark);
+  transform: translateY(-2px);
+}
+
+.hero-art {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 390px);
+}
+
+.hero-art img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: 28px;
+  mix-blend-mode: multiply;
+}
+
+.sticker {
+  position: absolute;
+  right: -12px;
+  bottom: 20px;
+  padding: 17px;
+  background: #fff;
+  color: var(--pink-dark);
+  border-radius: 50%;
+  text-align: center;
+  font-weight: 800;
+  font-size: 13px;
+  transform: rotate(10deg);
+  box-shadow: 0 8px 25px #4c34551a;
+}
+
+
+/* =========================================
+   5. KATALOG PRODUK
+========================================= */
+
+.catalog-section {
+  padding: 78px 8% 90px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.section-heading h2,
+.about h2 {
+  font-size: 38px;
+  margin: 0;
+}
+
+.muted,
+.small-note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Grid produk */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.product-card {
+  border: 1px solid #f0eaf0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: white;
+  transition: .2s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #38223c12;
+}
+
+/* Foto produk */
+
+.product-image {
+  background: #f8f2ff;
+  height: 300px;
+  padding: 13px;
+  display: grid;
+  place-items: center;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  border-radius: 15px;
+}
+
+/* Informasi produk */
+
+.product-info {
+  padding: 16px;
+}
+
+.product-category {
+  color: var(--pink-dark);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.product-info h3 {
+  margin: 7px 0;
+  font-size: 16px;
+}
+
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+.product-price {
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.detail-button {
+  border: 0;
+  border-radius: 20px;
+  background: #fff0f8;
+  color: var(--pink-dark);
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   6. ABOUT & FOOTER
+========================================= */
+
+.about {
+  margin: 0 8% 80px;
+  padding: 55px 7%;
+  text-align: center;
+  background: #faf5ff;
+  border-radius: 25px;
+}
+
+.about h2 {
+  margin-bottom: 14px;
+}
+
+.about > p:last-child {
+  max-width: 620px;
+  margin: auto;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+footer {
+  padding: 25px 8%;
+  border-top: 1px solid #f1edf2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+
+/* =========================================
+   7. MODAL DETAIL PRODUK
+========================================= */
+
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #20172999;
+  z-index: 30;
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-backdrop.show {
+  display: flex;
+}
+
+.modal {
+  background: white;
+  border-radius: 22px;
+  padding: 27px;
+  position: relative;
+  width: min(100%, 760px);
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.close-button {
+  position: absolute;
+  top: 13px;
+  right: 17px;
+  border: 0;
+  background: #f8f1f7;
+  border-radius: 50%;
+  width: 33px;
+  height: 33px;
+  font-size: 23px;
+  color: #6d6472;
+}
+
+.product-modal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: center;
+}
+
+.product-modal > img {
+  width: 100%;
+  height: 360px;
+  object-fit: contain;
+  background: #faf5ff;
+  border-radius: 15px;
+}
+
+.detail-info h2,
+.cart-modal h2 {
+  font-size: 28px;
+  margin: 5px 0 10px;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--pink-dark);
+}
+
+.detail-description {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.detail-info label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 18px 0 8px;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-bottom: 20px;
+}
+
+.qty-control button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #eee0eb;
+  background: #fff7fc;
+  border-radius: 50%;
+}
+
+.full-button {
+  width: 100%;
+}
+
+
+/* =========================================
+   8. MODAL KERANJANG
+========================================= */
+
+.cart-modal {
+  width: min(100%, 520px);
+}
+
+.cart-items {
+  margin: 20px 0;
+}
+
+.cart-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0eaf0;
+}
+
+.cart-row img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  background: #faf5ff;
+  border-radius: 10px;
+}
+
+.cart-row-info {
+  flex: 1;
+}
+
+.cart-row-info strong {
+  display: block;
+  font-size: 13px;
+}
+
+.cart-row-info small {
+  color: var(--muted);
+}
+
+.remove-item {
+  border: 0;
+  color: #c74b83;
+  background: transparent;
+  font-size: 12px;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #eee;
+  padding: 17px 0;
+  margin-bottom: 12px;
+}
+
+.empty-cart {
+  color: var(--muted);
+  text-align: center;
+  padding: 25px 0;
+  font-size: 14px;
+}
+
+.small-note {
+  text-align: center;
+  font-size: 11px;
+  margin-bottom: 0;
+}
+
+
+/* =========================================
+   PENYESUAIAN LAYOUT HALAMAN
+========================================= */
+
+/* Semua bagian berada dalam satu halaman dan tersusun vertikal. */
+html {
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-width: 320px;
+}
+
+main {
+  display: block;
+  width: 100%;
+}
+
+.page-section {
+  position: relative;
+  width: 100%;
+  scroll-margin-top: 90px;
+} 
+
+.hero {
+  overflow: visible;
+}
+
+.catalog-section {
+  display: block;
+  min-height: 300px;
+}
+
+.about {
+  display: block;
+}
+
+/* =========================================
+   PILIHAN UKURAN & TOMBOL DETAIL
+========================================= */
+
+.size-select {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  padding: 10px 12px;
+  border: 1px solid #eadde8;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+}
+
+.size-select:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px #e96bb522;
+}
+
+.detail-info .qty-label {
+  margin-top: 16px;
+}
+
+.detail-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #f0d7e8;
+  border-radius: 30px;
+  padding: 14px 16px;
+  color: var(--pink-dark);
+  background: #fff7fc;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.secondary-button:hover {
+  background: #fff0f8;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   RESPONSIVE TABLET & HP
+========================================= */
+
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .hero {
+    padding: 48px 6%;
+    gap: 24px;
+  }
+
+  .catalog-section {
+    padding: 65px 6% 75px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-image {
+    height: 260px;
+  }
+
+  .product-modal {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .product-modal > img {
+    height: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    height: auto;
+    min-height: 70px;
+    padding: 12px 4%;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 25px;
+    padding: 5px 0 2px;
+  }
+
+  .cart-button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 45px 7% 55px;
+    text-align: center;
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: clamp(36px, 10vw, 48px);
+  }
+
+  .hero-desc {
+    font-size: 14px;
+  }
+
+  .hero-art {
+    width: min(100%, 330px);
+  }
+
+  .sticker {
+    right: 0;
+    bottom: 8px;
+    padding: 13px;
+    font-size: 11px;
+  }
+
+  .catalog-section {
+    padding: 55px 5% 65px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .section-heading h2,
+  .about h2 {
+    font-size: 31px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .product-image {
+    height: 190px;
+    padding: 8px;
+  }
+
+  .product-info {
+    padding: 12px;
+  }
+
+  .product-info h3 {
+    font-size: 14px;
+  }
+
+  .product-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .detail-button {
+    width: 100%;
+  }
+
+  .about {
+    margin: 0 5% 55px;
+    padding: 40px 7%;
+  }
+
+  .about > p:last-child {
+    font-size: 13px;
+  }
+
+  footer {
+    padding: 22px 5%;
+    gap: 10px;
+  }
+
+  footer p {
+    text-align: right;
+  }
+
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .modal {
+    padding: 22px 17px;
+    max-height: 92vh;
+  }
+
+  .product-modal {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .product-modal > img {
+    height: 210px;
+    max-width: 100%;
+  }
+
+  .detail-info h2 {
+    font-size: 24px;
+  }
+
+  .detail-description {
+    margin-bottom: 12px;
+  }
+
+  .detail-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-modal {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-image {
+    height: 250px;
+  }
+}
+
+/* Spesifikasi ukuran produk */
+
+.product-spec {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 18px;
+  padding: 12px 15px;
+  background: #fff7fc;
+  border: 1px solid #f0d7e8;
+  border-radius: 10px;
+}
+
+.product-spec span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.product-spec strong {
+  color: var(--pink-dark);
+  font-size: 15px;
+}
+
+/* PERBAIKAN LEBAR DAN POSISI WEBSITE */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Mencegah elemen melewati lebar layar */
+section,
+nav,
+header,
+footer {
+  max-width: 100%;
+}
+
+/* =========================================
+   FULL-PAGE FIX FINAL: HOME / KATALOG / TENTANG
+   Setiap section menempati satu layar di desktop.
+========================================= */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 78px;
+  scroll-snap-type: y mandatory;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  height: 78px;
+  min-height: 78px;
+  z-index: 20;
+}
+
+main {
+  display: block;
+  width: 100%;
+}
+
+main > .page-section {
+  width: 100%;
+  height: calc(100vh - 78px);
+  min-height: 0;
+  margin: 0;
+  box-sizing: border-box;
+  scroll-margin-top: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+}
+
+/* Home: isi berada di tengah satu layar */
+main > .hero.page-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  padding: 35px 9%;
+}
+
+main > .hero.page-section .hero-art img {
+  max-height: min(360px, calc(100vh - 180px));
+}
+
+/* Katalog: empat kartu muat dalam satu layar laptop */
+main > .catalog-section.page-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 8%;
+}
+
+main > .catalog-section.page-section .section-heading {
+  flex: 0 0 auto;
+  margin-bottom: 18px;
+}
+
+main > .catalog-section.page-section .product-grid {
+  flex: 0 0 auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+main > .catalog-section.page-section .product-image {
+  height: clamp(150px, 24vh, 215px);
+  padding: 10px;
+}
+
+main > .catalog-section.page-section .product-info {
+  padding: 12px;
+}
+
+/* Tentang: konten di tengah, footer menjadi bagian layar Tentang */
+main > .about.page-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 45px 12% 100px;
+  border-radius: 0;
+  text-align: center;
+  background: #faf5ff;
+}
+
+main > .about.page-section > p:last-of-type {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.about-footer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  padding: 18px 8%;
+  background: #fff;
+}
+
+/* Tablet dan HP: izinkan scroll normal agar konten tidak terpotong */
+@media (max-width: 900px) {
+  html { scroll-snap-type: y proximity; }
+
+  main > .page-section {
+    height: auto;
+    min-height: calc(100vh - 78px);
+    overflow: visible;
+    scroll-margin-top: 0;
+  }
+
+  main > .hero.page-section {
+    grid-template-columns: 1fr 1fr;
+    padding: 35px 6%;
+  }
+
+  main > .catalog-section.page-section {
+    display: block;
+    padding: 40px 6%;
+  }
+
+  main > .catalog-section.page-section .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main > .catalog-section.page-section .product-image {
+    height: 220px;
+  }
+
+  main > .about.page-section {
+    min-height: calc(100vh - 78px);
+    padding: 45px 8% 100px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar { position: sticky; height: auto; min-height: 70px; }
+
+  main > .hero.page-section {
+    grid-template-columns: 1fr;
+    padding: 40px 7%;
+  }
+
+  main > .catalog-section.page-section .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main > .catalog-section.page-section .product-image {
+    height: 180px;
+  }
+
+  main > .about.page-section {
+    padding: 40px 7% 95px;
+  }
+
+  .about-footer {
+    padding: 16px 5%;
+  }
+}
+
+/* =========================================
+   FIX KATALOG: PISAHKAN AREA FOTO DAN INFO
+   ========================================= */
+main > .catalog-section.page-section .product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+main > .catalog-section.page-section .product-image {
+  position: relative;
+  flex: 0 0 clamp(150px, 24vh, 215px);
+  height: clamp(150px, 24vh, 215px);
+  min-height: 0;
+  padding: 10px;
+  overflow: hidden;
+  background: #f8f2ff;
+}
+
+main > .catalog-section.page-section .product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+main > .catalog-section.page-section .product-info {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  background: #ffffff;
+}
+
+main > .catalog-section.page-section .product-info h3 {
+  margin: 7px 0;
+}
+
+main > .catalog-section.page-section .product-bottom {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  main > .catalog-section.page-section .product-image {
+    flex-basis: 220px;
+    height: 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  main > .catalog-section.page-section .product-image {
+    flex-basis: 180px;
+    height: 180px;
+  }
+}
+
+
+/* =========================================
+   FIX FOTO PRODUK: TAMPILKAN GAMBAR UTUH
+   ========================================= */
+@media (min-width: 901px) {
+  main > .catalog-section.page-section .product-image {
+    flex: 0 0 300px;
+    height: 300px;
+    min-height: 300px;
+    padding: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f2ff;
+  }
+
+  main > .catalog-section.page-section .product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+}
+
+@media (max-width: 900px) {
+  main > .catalog-section.page-section .product-image {
+    flex: 0 0 260px;
+    height: 260px;
+    min-height: 260px;
+  }
+
+  main > .catalog-section.page-section .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+}
+
+/* FINAL FIX: HILANGKAN POTONGAN WARNA SECTION SEBELUMNYA SAAT NAVIGASI */
+html {
+  scroll-snap-type: none !important;
+  scroll-padding-top: 78px !important;
+}
+
+main > .page-section {
+  scroll-snap-align: none !important;
+  scroll-snap-stop: normal !important;
+  scroll-margin-top: 0 !important;
+}
+
+/* Pastikan katalog dimulai tepat setelah area navbar, tanpa sisa Home */
+#katalog,
+#home,
+#tentang {
+  scroll-margin-top: 0 !important;
+}
+
+
+/* =========================================
+   FIX NAVBAR TERTUTUP SAAT KLIK HOME / KATALOG / TENTANG
+   Penyebab: overflow-x:hidden di html + body membuat body menjadi
+   scroll container sendiri, sehingga navbar sticky tidak menempel
+   di atas layar. Solusi: hanya html yang overflow-x hidden, body
+   memakai clip (tidak membuat scroll container).
+========================================= */
+html {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-padding-top: 78px !important;
+}
+
+body {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+/* Navbar di HP bisa lebih tinggi, ikuti tingginya */
+@media (max-width: 600px) {
+  html { scroll-padding-top: 98px !important; }
+}
