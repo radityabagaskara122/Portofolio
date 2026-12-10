@@ -1,0 +1,120 @@
+body {
+    background-color: #F6EEDC;
+    color: #2B2118;
+}
+
+#bl {
+    width: 800px;
+    margin: auto;
+    box-shadow: 0 4px 16px rgba(59, 42, 30, 0.25);
+}
+
+#kepala {
+    font-size: 100px;
+    font-family: arial;
+    width: 800px;
+    height: 200px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url(assets/ulundanu.jpg);
+    background-size: cover; 
+    background-position: 100% 100%;
+    color: white;
+    letter-spacing: 4px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+    text-align: center;
+    line-height: 200px;
+}
+
+#menu {
+    height: 40px;
+    background-color: #3B2A1E;
+    margin-top: 5px;
+}
+
+#menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#menu ul li {
+    float: left;
+    width: 200px;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 1px;
+    line-height: 40px;
+    transition: background-color 0.6s;
+}
+
+#menu ul li a {
+    display: block;
+    color: white;
+    text-decoration: none;
+}
+
+#menu ul li:hover {
+    background-color: #C8942B;
+}
+
+#menu ul li:hover a {
+    color: #3B2A1E;
+}
+
+#badan {
+    width: 800px;
+    height: 288px;
+    margin-top: 5px;
+}
+
+#kiri {
+    float: left;
+    width: 578px;
+    height: 276px;
+    background-color: white;
+    padding: 5px;
+    border: 1px solid #C9B88F;
+    overflow-y: auto;
+}
+
+#kanan {
+    float: right;
+    width: 193px;
+    height: 276px;
+    background-color: #F2E2B0;
+    padding: 5px;
+    border: 1px solid #C9B88F;
+}
+
+#kaki {
+    text-align: center;
+    width: 100%;
+    height: 20px;
+    margin-top: 5px;
+    background-color: #3B2A1E;
+    color: #F6EEDC;
+    font-size: 13px;
+    line-height: 20px;
+}
+
+.item {
+    display: inline-block;
+    width: 240px;
+    margin: 8px;
+    vertical-align: top;
+    text-align: center;
+}
+
+.item img {
+    display: block;
+    width: 240px;
+    height: 150px;
+    object-fit: cover;
+    border: 1px solid #C9B88F;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.item p {
+    margin: 6px 0 0 0;
+    font-family: arial;
+    font-weight: bold;
+}
